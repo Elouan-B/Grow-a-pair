@@ -319,11 +319,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/elouan/Grow-a-pair/GrowAPair/GrowAPair.csproj",
+      "projectUniqueName": "/home/elouan/GrowApair/GrowAPair/GrowAPair.csproj",
       "projectName": "GrowAPair",
-      "projectPath": "/home/elouan/Grow-a-pair/GrowAPair/GrowAPair.csproj",
+      "projectPath": "/home/elouan/GrowApair/GrowAPair/GrowAPair.csproj",
       "packagesPath": "/home/elouan/.nuget/packages/",
-      "outputPath": "/home/elouan/Grow-a-pair/GrowAPair/obj/",
+      "outputPath": "/home/elouan/GrowApair/GrowAPair/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/elouan/.nuget/NuGet/NuGet.Config"
@@ -339,8 +339,8 @@
         "net9.0": {
           "targetAlias": "net9.0",
           "projectReferences": {
-            "/home/elouan/Grow-a-pair/Library/Library.csproj": {
-              "projectPath": "/home/elouan/Grow-a-pair/Library/Library.csproj"
+            "/home/elouan/GrowApair/Library/Library.csproj": {
+              "projectPath": "/home/elouan/GrowApair/Library/Library.csproj"
             }
           }
         }

@@ -1,0 +1,3 @@
+Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/Farmer1.xnb","TextureProcessor","Texture2DContent",321,3285,0.0929694
+"/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_state.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/plant_state.xnb","TextureProcessor","Texture2DContent",862,9685,0.0021424

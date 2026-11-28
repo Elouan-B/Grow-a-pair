@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "G9d01s8MvKM=",
+  "dgSpecHash": "+S0/n3K0hzw=",
   "success": true,
-  "projectFilePath": "/home/elouan/Grow-a-pair/GrowAPair/GrowAPair.csproj",
+  "projectFilePath": "/home/elouan/GrowApair/GrowAPair/GrowAPair.csproj",
   "expectedPackageFiles": [
     "/home/elouan/.nuget/packages/monogame.content.builder.task/3.8.4.1/monogame.content.builder.task.3.8.4.1.nupkg.sha512",
     "/home/elouan/.nuget/packages/monogame.framework.desktopgl/3.8.4.1/monogame.framework.desktopgl.3.8.4.1.nupkg.sha512",
