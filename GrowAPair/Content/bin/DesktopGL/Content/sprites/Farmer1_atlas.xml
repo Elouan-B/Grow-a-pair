@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas>
+  <Texture>sprites/Farmer1</Texture>
+  <Regions>
+    <Region name="farmer-idle-0" x="0"  y="0" width="20" height="20" />
+    <Region name="farmer-idle-1" x="20" y="0" width="20" height="20" />
+  </Regions>
+  <Animations>
+    <Animation name="farmer-idle" delay="500">
+      <Frame region="farmer-idle-0" />
+      <Frame region="farmer-idle-1" />
+    </Animation>
+  </Animations>
+</TextureAtlas>

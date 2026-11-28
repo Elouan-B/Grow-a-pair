@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas>
+  <Texture>sprites/plant_state</Texture>
+  <Regions>
+    <Region name="plant-0" x="0"   y="0" width="20" height="20" />
+    <Region name="plant-1" x="20"  y="0" width="20" height="20" />
+    <Region name="plant-2" x="40"  y="0" width="20" height="20" />
+    <Region name="plant-3" x="60"  y="0" width="20" height="20" />
+    <Region name="plant-4" x="80"  y="0" width="20" height="20" />
+    <Region name="plant-5" x="100" y="0" width="20" height="20" />
+  </Regions>
+  <Animations>
+  </Animations>
+</TextureAtlas>

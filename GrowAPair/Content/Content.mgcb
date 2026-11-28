@@ -37,3 +37,9 @@
 /processorParam:TextureFormat=Color
 /build:sprites/plant_state.png
 
+#begin sprites/Farmer1_atlas.xml
+/copy:sprites/Farmer1_atlas.xml
+
+#begin sprites/plant_atlas.xml
+/copy:sprites/plant_atlas.xml
+
