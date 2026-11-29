@@ -1,4 +1,8 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"/home/elouan/GrowApair/GrowAPair/Content/audio/aura_music.mp3","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/audio/aura_music.xnb","SongProcessor","SongContent",2578604,128,1.6196399
+"/home/elouan/GrowApair/GrowAPair/Content/audio/collect.wav","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/audio/collect.xnb","SoundEffectProcessor","SoundEffectContent",47686,46513,0.0154634
+"/home/elouan/GrowApair/GrowAPair/Content/audio/destroyed.wav","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/audio/destroyed.xnb","SoundEffectProcessor","SoundEffectContent",21190,16753,0.0195425
+"/home/elouan/GrowApair/GrowAPair/Content/audio/lose.wav","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/audio/lose.xnb","SoundEffectProcessor","SoundEffectContent",107302,79255,0.0231686
 "/home/elouan/GrowApair/GrowAPair/Content/fonts/Power.spritefont","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/fonts/Power.xnb","FontDescriptionProcessor","SpriteFontContent",478,267289,0.1750202
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/Farmer1_atlas.xml","CopyItem","File",449,449,0.0002052
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/Farmer1.xnb","TextureProcessor","Texture2DContent",321,3285,0.0992475

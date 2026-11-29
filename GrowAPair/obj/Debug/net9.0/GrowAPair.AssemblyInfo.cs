@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GrowAPair")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+50a8a8d5d41aa81d2bb09df35c60b57e4aa816bf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+24f0e2c2dce352df3e2c54e0b0d8ae579a46921c")]
 [assembly: System.Reflection.AssemblyProductAttribute("GrowAPair")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GrowAPair")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

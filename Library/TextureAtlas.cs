@@ -86,7 +86,7 @@ public class TextureAtlas
                         }
                     }
                 }
-                var animationElements = root.Element("Animations").Elements("Animation");
+                var animationElements = root.Element("Animations")?.Elements("Animation");
 
                 if (animationElements != null)
                 {
@@ -95,6 +95,7 @@ public class TextureAtlas
                         string name = animationElement.Attribute("name")?.Value;
                         float delayInMilliseconds = float.Parse(animationElement.Attribute("delay")?.Value ?? "0");
                         TimeSpan delay = TimeSpan.FromMilliseconds(delayInMilliseconds);
+                        bool isLooping = bool.Parse(animationElement.Attribute("loop")?.Value ?? "true");
 
                         List<TextureRegion> frames = new List<TextureRegion>();
 
@@ -110,7 +111,7 @@ public class TextureAtlas
                             }
                         }
 
-                        Animation animation = new Animation(frames, delay);
+                        Animation animation = new Animation(frames, delay, isLooping);
                         atlas.AddAnimation(name, animation);
                     }
                 }

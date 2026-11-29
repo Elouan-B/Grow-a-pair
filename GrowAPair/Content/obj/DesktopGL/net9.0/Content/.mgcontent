@@ -9,8 +9,16 @@
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer2.png</File>
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_state.png</File>
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/slime.png</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/audio/aura_music.mp3</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/audio/collect.wav</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/audio/destroyed.wav</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/audio/lose.wav</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

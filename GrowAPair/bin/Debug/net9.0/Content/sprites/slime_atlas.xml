@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas>
+  <Texture>sprites/slime</Texture>
+  <Regions>
+    <Region name="slime-0" x="0"  y="0" width="20" height="20" />
+    <Region name="slime-1" x="20" y="0" width="20" height="20" />
+  </Regions>
+  <Animations>
+    <Animation name="slime-move" delay="200">
+      <Frame region="slime-0" />
+      <Frame region="slime-1" />
+    </Animation>
+  </Animations>
+</TextureAtlas>

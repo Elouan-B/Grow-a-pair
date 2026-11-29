@@ -278,11 +278,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/elouan/Grow-a-pair/Library/Library.csproj",
+      "projectUniqueName": "/home/elouan/GrowApair/Library/Library.csproj",
       "projectName": "Library",
-      "projectPath": "/home/elouan/Grow-a-pair/Library/Library.csproj",
+      "projectPath": "/home/elouan/GrowApair/Library/Library.csproj",
       "packagesPath": "/home/elouan/.nuget/packages/",
-      "outputPath": "/home/elouan/Grow-a-pair/Library/obj/",
+      "outputPath": "/home/elouan/GrowApair/Library/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/elouan/.nuget/NuGet/NuGet.Config"

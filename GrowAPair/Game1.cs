@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Media;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGameLibrary.Graphics;
@@ -21,6 +23,14 @@ public class Game1 : Game
     private float _slimeSpawnTimer;
     private const float SlimeSpawnInterval = 3f;
     private const float SlimeScale = 4f;
+    private TextureAtlas _planterAtlas;
+    private TextureAtlas _farmerAtlas;
+    private TextureAtlas _plantAtlas;
+    private bool _isGameOver;
+    private Song _music;
+    private SoundEffect _collectSound;
+    private SoundEffect _destroyedSound;
+    private SoundEffect _loseSound;
 
     public Game1()
     {
@@ -39,24 +49,43 @@ public class Game1 : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-        TextureAtlas planterAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer1_atlas.xml");
-        TextureAtlas farmerAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer2_atlas.xml");
-        TextureAtlas plantAtlas = TextureAtlas.FromFile(Content, "sprites/plant_atlas.xml");
+        _planterAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer1_atlas.xml");
+        _farmerAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer2_atlas.xml");
+        _plantAtlas = TextureAtlas.FromFile(Content, "sprites/plant_atlas.xml");
         _slimeAtlas = TextureAtlas.FromFile(Content, "sprites/slime_atlas.xml");
 
         _font = Content.Load<SpriteFont>("fonts/Power");
 
-        _map = new Tilemap(plantAtlas, 15, 10, 4f);
+        _music = Content.Load<Song>("audio/aura_music");
+        _collectSound = Content.Load<SoundEffect>("audio/collect");
+        _destroyedSound = Content.Load<SoundEffect>("audio/destroyed");
+        _loseSound = Content.Load<SoundEffect>("audio/lose");
+        MediaPlayer.IsRepeating = true;
+        MediaPlayer.Volume = 0.5f;
+
+        _map = new Tilemap(_plantAtlas, 15, 10, 4f);
 
         _graphics.PreferredBackBufferWidth = (int)(_map.Columns * _map.TileWidth);
         _graphics.PreferredBackBufferHeight = (int)(_map.Rows * _map.TileHeight);
         _graphics.ApplyChanges();
 
-        player1 = new Player(planterAtlas, new Vector2(100, 100), 4f);
+        ResetGame();
+    }
+
+    private void ResetGame()
+    {
+        _map = new Tilemap(_plantAtlas, 15, 10, 4f);
+        _slimes.Clear();
+        _slimeSpawnTimer = 0f;
+        _isGameOver = false;
+
+        player1 = new Player(_planterAtlas, new Vector2(100, 100), 4f);
         Vector2 player2Spawn = new Vector2(
             _graphics.PreferredBackBufferWidth - 100 - 80,
             _graphics.PreferredBackBufferHeight - 100 - 80);
-        player2 = new AnimatedPlayer(farmerAtlas, player2Spawn, 4f);
+        player2 = new AnimatedPlayer(_farmerAtlas, player2Spawn, 4f);
+
+        MediaPlayer.Play(_music);
     }
 
     protected override void Update(GameTime gameTime)
@@ -65,6 +94,15 @@ public class Game1 : Game
             Exit();
 
         KeyboardState keyboard = Keyboard.GetState();
+
+        if (_isGameOver)
+        {
+            if (keyboard.IsKeyDown(Keys.R) || keyboard.IsKeyDown(Keys.Enter))
+                ResetGame();
+
+            base.Update(gameTime);
+            return;
+        }
 
         if (keyboard.IsKeyDown(Keys.Z))
             player1.MoveUp(gameTime);
@@ -87,11 +125,46 @@ public class Game1 : Game
         player2.Update(gameTime);
 
         _map.PlantAt(player1.Feet);
-        player2.AuraScore += _map.HarvestAt(player2.Feet);
+        int harvested = _map.HarvestAt(player2.Feet);
+        if (harvested > 0)
+        {
+            player2.AuraScore += harvested;
+            _collectSound.Play();
+        }
         _map.Update(gameTime);
 
-    UpdateSlimes(gameTime);
+        UpdateSlimes(gameTime);
+        CheckCollisions();
         base.Update(gameTime);
+    }
+
+    private void CheckCollisions()
+    {
+        Rectangle planter = player1.Bounds;
+        Rectangle cutter = player2.Bounds;
+
+        if (cutter.Intersects(planter))
+        {
+            TriggerGameOver();
+            return;
+        }
+
+        for (int i = _slimes.Count - 1; i >= 0; i--)
+        {
+            Rectangle slime = _slimes[i].Bounds;
+
+            if (slime.Intersects(planter))
+            {
+                TriggerGameOver();
+                return;
+            }
+
+            if (slime.Intersects(cutter))
+            {
+                _slimes.RemoveAt(i);
+                _destroyedSound.Play();
+            }
+        }
     }
 
     private void UpdateSlimes(GameTime gameTime)
@@ -141,8 +214,41 @@ public class Game1 : Game
         foreach (Slime slime in _slimes)
             slime.Draw(_spriteBatch);
         _spriteBatch.DrawString(_font, "Aura: " + player2.AuraScore, new Vector2(10, 10), Color.White);
+        if (_isGameOver)
+            DrawGameOver();
         _spriteBatch.End();
-
         base.Draw(gameTime);
+    }
+
+    private void TriggerGameOver()
+    {
+        _isGameOver = true;
+        MediaPlayer.Stop();
+        _loseSound.Play();
+    }
+
+    private void DrawGameOver()
+    {
+        Vector2 screenCenter = new Vector2(
+            _graphics.PreferredBackBufferWidth / 2f,
+            _graphics.PreferredBackBufferHeight / 2f);
+
+        string[] lines =
+        {
+            "GAME OV3R",
+            "xXAuraXx: " + player2.AuraScore,
+            "Press R to restart",
+        };
+
+        float lineHeight = _font.LineSpacing * 1.2f;
+        float startY = screenCenter.Y - lineHeight * lines.Length / 2f;
+
+        for (int i = 0; i < lines.Length; i++)
+        {
+            Vector2 size = _font.MeasureString(lines[i]);
+            Vector2 position = new Vector2(screenCenter.X - size.X / 2f, startY + i * lineHeight);
+            _spriteBatch.DrawString(_font, lines[i], position + new Vector2(2, 2), Color.Black);
+            _spriteBatch.DrawString(_font, lines[i], position, Color.LightCoral);
+        }
     }
 }

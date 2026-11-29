@@ -3,9 +3,8 @@ using Microsoft.Xna.Framework;
 
 namespace MonoGameLibrary.Graphics;
 
-public class AnimatedSprite : Sprite 
+public class AnimatedSprite : Sprite
 {
-
     private int _currentFrame;
     private TimeSpan _elapsed;
     private Animation _animation;
@@ -16,9 +15,15 @@ public class AnimatedSprite : Sprite
         set
         {
             _animation = value;
+            _currentFrame = 0;
+            _elapsed = TimeSpan.Zero;
             Region = _animation.Frames[0];
         }
     }
+
+    public int CurrentFrame => _currentFrame;
+
+    public bool IsFinished => !_animation.IsLooping && _currentFrame == _animation.Frames.Count - 1;
 
     public AnimatedSprite() { }
 
@@ -29,6 +34,9 @@ public class AnimatedSprite : Sprite
 
     public void Update(GameTime gameTime)
     {
+        if (IsFinished)
+            return;
+
         _elapsed += gameTime.ElapsedGameTime;
 
         if (_elapsed >= _animation.Delay)
@@ -38,11 +46,10 @@ public class AnimatedSprite : Sprite
 
             if (_currentFrame >= _animation.Frames.Count)
             {
-                _currentFrame = 0;
+                _currentFrame = _animation.IsLooping ? 0 : _animation.Frames.Count - 1;
             }
 
             Region = _animation.Frames[_currentFrame];
         }
     }
 }
-
