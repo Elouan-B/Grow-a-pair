@@ -31,7 +31,7 @@ public class Game1 : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-        TextureAtlas farmerAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer1_atlas.xml");
+        TextureAtlas farmerAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer2_atlas.xml");
         TextureAtlas plantAtlas = TextureAtlas.FromFile(Content, "sprites/plant_atlas.xml");
 
         _font = Content.Load<SpriteFont>("fonts/Power");
@@ -42,8 +42,8 @@ public class Game1 : Game
         _graphics.PreferredBackBufferHeight = (int)(_map.Rows * _map.TileHeight);
         _graphics.ApplyChanges();
 
-        player1 = new Player(farmerAtlas, new Vector2(100, 100), 4f);
-        player2 = new Player(farmerAtlas, new Vector2(200, 100), 4f);
+        player1 = new AnimatedPlayer(farmerAtlas, new Vector2(100, 100), 4f);
+        player2 = new AnimatedPlayer(farmerAtlas, new Vector2(200, 100), 4f);
     }
 
     protected override void Update(GameTime gameTime)

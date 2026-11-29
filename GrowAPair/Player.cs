@@ -6,7 +6,7 @@ namespace GrowAPair;
 
 public class Player
 {
-    private readonly AnimatedSprite _sprite;
+    protected readonly AnimatedSprite _sprite;
 
     public Vector2 Position { get; set; }
     public float Speed { get; set; }
@@ -25,7 +25,7 @@ public class Player
         Speed = speed;
     }
 
-    public void Update(GameTime gameTime)
+    public virtual void Update(GameTime gameTime)
     {
         _sprite.Update(gameTime);
     }
@@ -52,7 +52,7 @@ public class Player
         Move(Vector2.UnitX, gameTime);
     }
 
-    private void Move(Vector2 direction, GameTime gameTime)
+    protected virtual void Move(Vector2 direction, GameTime gameTime)
     {
         float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
         Position += direction * Speed * dt;

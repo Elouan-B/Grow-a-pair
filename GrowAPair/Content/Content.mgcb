@@ -25,6 +25,18 @@
 /processorParam:TextureFormat=Color
 /build:sprites/Farmer1.png
 
+#begin sprites/Farmer2.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:sprites/Farmer2.png
+
 #begin sprites/plant_state.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -39,6 +51,9 @@
 
 #begin sprites/Farmer1_atlas.xml
 /copy:sprites/Farmer1_atlas.xml
+
+#begin sprites/Farmer2_atlas.xml
+/copy:sprites/Farmer2_atlas.xml
 
 #begin sprites/plant_atlas.xml
 /copy:sprites/plant_atlas.xml
