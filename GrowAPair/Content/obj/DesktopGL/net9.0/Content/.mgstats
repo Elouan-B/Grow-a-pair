@@ -6,3 +6,5 @@ Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Siz
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer2.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/Farmer2.xnb","TextureProcessor","Texture2DContent",521,6485,0.0903827
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/plant_atlas.xml","CopyItem","File",1031,1031,0.000185
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_state.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/plant_state.xnb","TextureProcessor","Texture2DContent",862,9685,0.0045256
+"/home/elouan/GrowApair/GrowAPair/Content/sprites/slime_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/slime_atlas.xml","CopyItem","File",422,422,0.0001763
+"/home/elouan/GrowApair/GrowAPair/Content/sprites/slime.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/slime.xnb","TextureProcessor","Texture2DContent",229,3285,0.0926997

@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using MonoGameLibrary.Graphics;
@@ -13,6 +15,12 @@ public class Game1 : Game
     private Player player2;
     private Tilemap _map;
     private SpriteFont _font;
+    private TextureAtlas _slimeAtlas;
+    private readonly List<Slime> _slimes = new();
+    private readonly Random _random = new();
+    private float _slimeSpawnTimer;
+    private const float SlimeSpawnInterval = 3f;
+    private const float SlimeScale = 4f;
 
     public Game1()
     {
@@ -31,8 +39,10 @@ public class Game1 : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
+        TextureAtlas planterAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer1_atlas.xml");
         TextureAtlas farmerAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer2_atlas.xml");
         TextureAtlas plantAtlas = TextureAtlas.FromFile(Content, "sprites/plant_atlas.xml");
+        _slimeAtlas = TextureAtlas.FromFile(Content, "sprites/slime_atlas.xml");
 
         _font = Content.Load<SpriteFont>("fonts/Power");
 
@@ -42,7 +52,7 @@ public class Game1 : Game
         _graphics.PreferredBackBufferHeight = (int)(_map.Rows * _map.TileHeight);
         _graphics.ApplyChanges();
 
-        player1 = new AnimatedPlayer(farmerAtlas, new Vector2(100, 100), 4f);
+        player1 = new Player(planterAtlas, new Vector2(100, 100), 4f);
         Vector2 player2Spawn = new Vector2(
             _graphics.PreferredBackBufferWidth - 100 - 80,
             _graphics.PreferredBackBufferHeight - 100 - 80);
@@ -80,7 +90,44 @@ public class Game1 : Game
         player2.AuraScore += _map.HarvestAt(player2.Feet);
         _map.Update(gameTime);
 
+    UpdateSlimes(gameTime);
         base.Update(gameTime);
+    }
+
+    private void UpdateSlimes(GameTime gameTime)
+    {
+        _slimeSpawnTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        if (_slimeSpawnTimer >= SlimeSpawnInterval)
+        {
+            _slimeSpawnTimer -= SlimeSpawnInterval;
+            SpawnSlime();
+        }
+
+        Rectangle planter = player1.Bounds;
+        Vector2 target = new Vector2(planter.Center.X, planter.Center.Y);
+        foreach (Slime slime in _slimes)
+            slime.Update(gameTime, target);
+    }
+
+    private void SpawnSlime()
+    {
+        Slime slime = new Slime(_slimeAtlas, Vector2.Zero, SlimeScale);
+
+        float right = _graphics.PreferredBackBufferWidth - slime.Width;
+        float bottom = _graphics.PreferredBackBufferHeight - slime.Height;
+
+        int corner = _random.Next(4);
+
+        if (corner == 0)
+            slime.Position = new Vector2(0, 0);
+        else if (corner == 1)
+            slime.Position = new Vector2(right, 0);
+        else if (corner == 2)
+            slime.Position = new Vector2(0, bottom);
+        else
+            slime.Position = new Vector2(right, bottom);
+
+        _slimes.Add(slime);
     }
 
     protected override void Draw(GameTime gameTime)
@@ -91,6 +138,8 @@ public class Game1 : Game
         _map.Draw(_spriteBatch);
         player1.Draw(_spriteBatch);
         player2.Draw(_spriteBatch);
+        foreach (Slime slime in _slimes)
+            slime.Draw(_spriteBatch);
         _spriteBatch.DrawString(_font, "Aura: " + player2.AuraScore, new Vector2(10, 10), Color.White);
         _spriteBatch.End();
 

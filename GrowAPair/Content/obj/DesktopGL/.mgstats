@@ -1,7 +1,10 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"/home/elouan/GrowApair/GrowAPair/Content/fonts/Power.spritefont","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/fonts/Power.xnb","FontDescriptionProcessor","SpriteFontContent",478,267289,0.171014
+"/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/Farmer1_atlas.xml","CopyItem","File",449,449,0.0002117
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/Farmer1.xnb","TextureProcessor","Texture2DContent",321,3285,0.0929694
+"/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer2_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/Farmer2_atlas.xml","CopyItem","File",813,813,6.05E-05
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer2.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/Farmer2.xnb","TextureProcessor","Texture2DContent",521,6485,0.0964074
-"/home/elouan/GrowApair/GrowAPair/Content/sprites/File.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/Farmer2_atlas.xnb","PassThroughProcessor","Object",139,177,0.0186858
+"/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/plant_atlas.xml","CopyItem","File",1031,1031,8.11E-05
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_state.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/plant_state.xnb","TextureProcessor","Texture2DContent",862,9685,0.0021424
+"/home/elouan/GrowApair/GrowAPair/Content/sprites/slime_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/slime_atlas.xml","CopyItem","File",422,422,4.63E-05
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/slime.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/slime.xnb","TextureProcessor","Texture2DContent",229,3285,0.0021397
-"/home/elouan/GrowApair/GrowAPair/Content/sprites/slime.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/sprites/Slime_atlas.xnb","PassThroughProcessor","Object",139,177,0.000678

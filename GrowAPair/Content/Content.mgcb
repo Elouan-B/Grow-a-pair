@@ -13,10 +13,15 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin fonts/Power.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:fonts/Power.spritefont
+
 #begin sprites/Farmer1_atlas.xml
-/importer:XmlImporter
-/processor:PassThroughProcessor
-/build:sprites/Farmer1_atlas.xml
+/copy:sprites/Farmer1_atlas.xml
 
 #begin sprites/Farmer1.png
 /importer:TextureImporter
@@ -30,6 +35,9 @@
 /processorParam:TextureFormat=Color
 /build:sprites/Farmer1.png
 
+#begin sprites/Farmer2_atlas.xml
+/copy:sprites/Farmer2_atlas.xml
+
 #begin sprites/Farmer2.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -42,15 +50,8 @@
 /processorParam:TextureFormat=Color
 /build:sprites/Farmer2.png
 
-#begin sprites/File.xml
-/importer:XmlImporter
-/processor:PassThroughProcessor
-/build:sprites/File.xml;sprites/Farmer2_atlas.xml
-
 #begin sprites/plant_atlas.xml
-/importer:XmlImporter
-/processor:PassThroughProcessor
-/build:sprites/plant_atlas.xml
+/copy:sprites/plant_atlas.xml
 
 #begin sprites/plant_state.png
 /importer:TextureImporter
@@ -64,6 +65,9 @@
 /processorParam:TextureFormat=Color
 /build:sprites/plant_state.png
 
+#begin sprites/slime_atlas.xml
+/copy:sprites/slime_atlas.xml
+
 #begin sprites/slime.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -75,9 +79,4 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:sprites/slime.png
-
-#begin sprites/slime.xml
-/importer:XmlImporter
-/processor:PassThroughProcessor
-/build:sprites/slime.xml;sprites/Slime_atlas.xml
 

@@ -4,12 +4,14 @@
   <Platform>DesktopGL</Platform>
   <Config />
   <SourceFiles>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/fonts/Power.spritefont</File>
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1.png</File>
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer2.png</File>
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_state.png</File>
-    <File>/home/elouan/GrowApair/GrowAPair/Content/fonts/Power.spritefont</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/slime.png</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
