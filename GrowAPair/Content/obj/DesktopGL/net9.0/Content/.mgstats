@@ -1,5 +1,6 @@
 Source File,Dest File,Processor Type,Content Type,Source File Size,Dest File Size,Build Seconds
+"/home/elouan/GrowApair/GrowAPair/Content/fonts/Power.spritefont","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/fonts/Power.xnb","FontDescriptionProcessor","SpriteFontContent",478,267289,0.1750202
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/Farmer1_atlas.xml","CopyItem","File",449,449,0.0002052
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/Farmer1.xnb","TextureProcessor","Texture2DContent",321,3285,0.0992475
-"/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/plant_atlas.xml","CopyItem","File",569,569,6.51E-05
+"/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_atlas.xml","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/plant_atlas.xml","CopyItem","File",1031,1031,0.000185
 "/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_state.png","/home/elouan/GrowApair/GrowAPair/Content/bin/DesktopGL/Content/sprites/plant_state.xnb","TextureProcessor","Texture2DContent",862,9685,0.0045256

@@ -43,3 +43,10 @@
 #begin sprites/plant_atlas.xml
 /copy:sprites/plant_atlas.xml
 
+#begin fonts/Power.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:fonts/Power.spritefont
+

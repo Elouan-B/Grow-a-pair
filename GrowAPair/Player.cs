@@ -10,6 +10,7 @@ public class Player
 
     public Vector2 Position { get; set; }
     public float Speed { get; set; }
+    public int AuraScore { get; set; }
 
     public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, (int)_sprite.Width, (int)_sprite.Height);
 

@@ -12,6 +12,7 @@ public class Game1 : Game
     private Player player1;
     private Player player2;
     private Tilemap _map;
+    private SpriteFont _font;
 
     public Game1()
     {
@@ -33,7 +34,13 @@ public class Game1 : Game
         TextureAtlas farmerAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer1_atlas.xml");
         TextureAtlas plantAtlas = TextureAtlas.FromFile(Content, "sprites/plant_atlas.xml");
 
-        _map = new Tilemap(plantAtlas, 20, 20, 4f);
+        _font = Content.Load<SpriteFont>("fonts/Power");
+
+        _map = new Tilemap(plantAtlas, 15, 10, 4f);
+
+        _graphics.PreferredBackBufferWidth = (int)(_map.Columns * _map.TileWidth);
+        _graphics.PreferredBackBufferHeight = (int)(_map.Rows * _map.TileHeight);
+        _graphics.ApplyChanges();
 
         player1 = new Player(farmerAtlas, new Vector2(100, 100), 4f);
         player2 = new Player(farmerAtlas, new Vector2(200, 100), 4f);
@@ -67,6 +74,7 @@ public class Game1 : Game
         player2.Update(gameTime);
 
         _map.PlantAt(player1.Feet);
+        player2.AuraScore += _map.HarvestAt(player2.Feet);
         _map.Update(gameTime);
 
         base.Update(gameTime);
@@ -80,6 +88,7 @@ public class Game1 : Game
         _map.Draw(_spriteBatch);
         player1.Draw(_spriteBatch);
         player2.Draw(_spriteBatch);
+        _spriteBatch.DrawString(_font, "Aura: " + player2.AuraScore, new Vector2(10, 10), Color.White);
         _spriteBatch.End();
 
         base.Draw(gameTime);

@@ -6,8 +6,10 @@
   <SourceFiles>
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1.png</File>
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_state.png</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/fonts/Power.spritefont</File>
   </SourceFiles>
   <DestFiles>
+    <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />
   </DestFiles>
