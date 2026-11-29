@@ -5,5 +5,6 @@ Par
 
 Fait avec Monogame, utilise une librairie de gestion de sprite animé fait pour des projets préalable.
 ```bash
+cd GrowAPair
 dotnet run
 ```
