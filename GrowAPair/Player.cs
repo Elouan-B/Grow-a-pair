@@ -1,27 +1,32 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using MonoGameLibrary.Graphics;
 
 namespace GrowAPair;
 
 public class Player
 {
-    private readonly Texture2D _pixel;
+    private readonly AnimatedSprite _sprite;
 
     public Vector2 Position { get; set; }
-    public int Size { get; set; }
     public float Speed { get; set; }
-    public Color Color { get; set; } = Color.White;
 
-    public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, Size, Size);
+    public Rectangle Bounds => new Rectangle((int)Position.X, (int)Position.Y, (int)_sprite.Width, (int)_sprite.Height);
 
-    public Player(GraphicsDevice graphicsDevice, Vector2 position, int size = 32, float speed = 200f)
+    public Vector2 Feet => new Vector2(Position.X + _sprite.Width / 2f, Position.Y + _sprite.Height - 1);
+
+    public Player(TextureAtlas atlas, Vector2 position, float scale = 4f, float speed = 200f)
     {
-        _pixel = new Texture2D(graphicsDevice, 1, 1);
-        _pixel.SetData(new[] { Color.White });
+        _sprite = atlas.CreateAnimatedSprite("farmer-idle");
+        _sprite.Scale = new Vector2(scale, scale);
 
         Position = position;
-        Size = size;
         Speed = speed;
+    }
+
+    public void Update(GameTime gameTime)
+    {
+        _sprite.Update(gameTime);
     }
 
     public void MoveUp(GameTime gameTime)
@@ -36,11 +41,13 @@ public class Player
 
     public void MoveLeft(GameTime gameTime)
     {
+        _sprite.Effects = SpriteEffects.FlipHorizontally;
         Move(-Vector2.UnitX, gameTime);
     }
 
     public void MoveRight(GameTime gameTime)
     {
+        _sprite.Effects = SpriteEffects.None;
         Move(Vector2.UnitX, gameTime);
     }
 
@@ -52,6 +59,6 @@ public class Player
 
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_pixel, Bounds, Color);
+        _sprite.Draw(spriteBatch, Position);
     }
 }

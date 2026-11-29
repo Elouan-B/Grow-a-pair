@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using MonoGameLibrary.Graphics;
 
 namespace GrowAPair;
 
@@ -10,6 +11,7 @@ public class Game1 : Game
     private SpriteBatch _spriteBatch;
     private Player player1;
     private Player player2;
+    private Tilemap _map;
 
     public Game1()
     {
@@ -20,7 +22,6 @@ public class Game1 : Game
 
     protected override void Initialize()
     {
-        // TODO: Add your initialization logic here
 
         base.Initialize();
     }
@@ -29,8 +30,13 @@ public class Game1 : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-        player1 = new Player(GraphicsDevice, new Vector2(100, 100));
-        player2 = new Player(GraphicsDevice, new Vector2(100, 100));
+        TextureAtlas farmerAtlas = TextureAtlas.FromFile(Content, "sprites/Farmer1_atlas.xml");
+        TextureAtlas plantAtlas = TextureAtlas.FromFile(Content, "sprites/plant_atlas.xml");
+
+        _map = new Tilemap(plantAtlas, 20, 20, 4f);
+
+        player1 = new Player(farmerAtlas, new Vector2(100, 100), 4f);
+        player2 = new Player(farmerAtlas, new Vector2(200, 100), 4f);
     }
 
     protected override void Update(GameTime gameTime)
@@ -57,6 +63,11 @@ public class Game1 : Game
         if (keyboard.IsKeyDown(Keys.Right))
             player2.MoveRight(gameTime);
 
+        player1.Update(gameTime);
+        player2.Update(gameTime);
+
+        _map.PlantAt(player1.Feet);
+        _map.Update(gameTime);
 
         base.Update(gameTime);
     }
@@ -65,8 +76,8 @@ public class Game1 : Game
     {
         GraphicsDevice.Clear(Color.CornflowerBlue);
 
-        // TODO: Add your drawing code here
-        _spriteBatch.Begin();
+        _spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+        _map.Draw(_spriteBatch);
         player1.Draw(_spriteBatch);
         player2.Draw(_spriteBatch);
         _spriteBatch.End();
