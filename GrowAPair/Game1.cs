@@ -43,7 +43,10 @@ public class Game1 : Game
         _graphics.ApplyChanges();
 
         player1 = new AnimatedPlayer(farmerAtlas, new Vector2(100, 100), 4f);
-        player2 = new AnimatedPlayer(farmerAtlas, new Vector2(200, 100), 4f);
+        Vector2 player2Spawn = new Vector2(
+            _graphics.PreferredBackBufferWidth - 100 - 80,
+            _graphics.PreferredBackBufferHeight - 100 - 80);
+        player2 = new AnimatedPlayer(farmerAtlas, player2Spawn, 4f);
     }
 
     protected override void Update(GameTime gameTime)

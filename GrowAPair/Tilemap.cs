@@ -52,10 +52,13 @@ public class Tilemap
             return 0;
 
         Plant plant = _plants[col, row];
-        if (plant == null || !plant.IsFullyGrown)
+        if (plant == null)
             return 0;
 
         _plants[col, row] = null;
+        if (!plant.IsFullyGrown)
+            return 0;
+
         return plant.Type == PlantType.BigAuraFruit ? 5 : 1;
     }
 

@@ -5,10 +5,18 @@
   <Config />
   <SourceFiles>
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer1.png</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/Farmer2.png</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/File.xml</File>
     <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/plant_state.png</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/slime.png</File>
+    <File>/home/elouan/GrowApair/GrowAPair/Content/sprites/slime.xml</File>
   </SourceFiles>
   <DestFiles>
     <File xsi:nil="true" />
     <File xsi:nil="true" />
+    <File>sprites/Farmer2_atlas.xml</File>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File>sprites/Slime_atlas.xml</File>
   </DestFiles>
 </SourceFileCollection>
